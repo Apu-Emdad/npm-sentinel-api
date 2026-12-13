@@ -81,7 +81,6 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
-dist-worker
 .output
 
 # Gatsby files
@@ -150,4 +149,4 @@ vite.config.ts.timestamp-*
 .turbo
 
 # Prisma generated client
-src/generated/
+libs/infra/generated/

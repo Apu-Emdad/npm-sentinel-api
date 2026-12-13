@@ -2,9 +2,8 @@
 .github
 node_modules
 dist
-dist-worker
 coverage
-src/generated
+libs/infra/generated
 *.tsbuildinfo
 .yarn/cache
 .yarn/install-state.gz

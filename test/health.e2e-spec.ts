@@ -2,11 +2,11 @@ import { getQueueToken } from '@nestjs/bullmq';
 import { Test, TestingModule } from '@nestjs/testing';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
-import { AppModule } from './../src/app.module.js';
-import { configureApp } from './../src/app.setup.js';
-import { QUEUE } from '../src/common/constants/queues.js';
-import { PrismaService } from '../src/infra/prisma/prisma.service.js';
-import { RedisService } from '../src/infra/redis/redis.service.js';
+import { AppModule } from '../apps/api/src/app.module.js';
+import { configureApp } from '../apps/api/src/app.setup.js';
+import { QUEUE } from '@app/common/constants/queues.js';
+import { PrismaService } from '@app/infra/prisma/prisma.service.js';
+import { RedisService } from '@app/infra/redis/redis.service.js';
 import { FakeRedis } from './fakes/fake-redis.js';
 
 describe('Health (e2e)', () => {

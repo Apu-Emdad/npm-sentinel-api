@@ -94,7 +94,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_HOST: redis
       REDIS_PORT: 6379
-    command: ['node', 'dist/worker.main']
+    command: ['node', 'dist/apps/worker/src/main']
     depends_on:
       postgres:
         condition: service_healthy

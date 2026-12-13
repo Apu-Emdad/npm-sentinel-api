@@ -8,8 +8,8 @@
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import * as argon2 from 'argon2';
-import { ROLE } from '../src/common/constants/roles.js';
-import { PrismaClient } from '../src/generated/prisma/client.js';
+import { ROLE } from '@app/common/constants/roles.js';
+import { PrismaClient } from '@app/infra/generated/prisma/client.js';
 
 const SUPER_ADMIN_USER_NAME = 'admin';
 const SUPER_ADMIN_EMAIL = 'admin@example.com';
