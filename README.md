@@ -132,6 +132,10 @@ Shared code is imported with the `@app/common`, `@app/infra` and `@app/analyzer`
 
 - [npm-sentinel-web](https://github.com/Apu-Emdad/npm-sentinel-web): the React dashboard ([screenshots](https://github.com/Apu-Emdad/npm-sentinel-web#screenshots))
 
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 ## License
 
 [MIT](LICENSE) © Emdadul Haque Apu
