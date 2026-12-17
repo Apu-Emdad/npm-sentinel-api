@@ -37,9 +37,9 @@ Scans are run by a separate worker process. In a second terminal:
 yarn start:worker
 ```
 
-Or run the API and the worker together in one terminal with `yarn dev:all`. Without the worker, `POST /scans` still works but scans stay `queued`. In watch mode the worker compiles to `dist-worker/` (`tsconfig.worker.json`) so it doesn't clash with the API's `dist/`; `yarn build` still builds both into `dist/`.
+Or run the API and the worker together in one terminal with `yarn dev:all`. Without the worker, `POST /scans` still works but scans stay `queued`. The API and the worker are two Nest apps (`apps/api`, `apps/worker`); `yarn build` compiles both into `dist/` (`dist/apps/api/src/main`, `dist/apps/worker/src/main`).
 
-`yarn migrate:deploy` (`prisma migrate deploy`) applies the migrations in `prisma/migrations`. After changing `prisma/schema.prisma`, create a migration with `yarn migrate:dev --create-only --name <name>`, review the SQL, then apply it with `yarn migrate:dev`. `yarn dev`, `yarn build` and `yarn test:e2e` generate the Prisma client into `src/generated/prisma` first; run `yarn prisma:generate` to do it on its own (Yarn doesn't run install scripts, so it isn't generated on `yarn install`).
+`yarn migrate:deploy` (`prisma migrate deploy`) applies the migrations in `prisma/migrations`. After changing `prisma/schema.prisma`, create a migration with `yarn migrate:dev --create-only --name <name>`, review the SQL, then apply it with `yarn migrate:dev`. `yarn dev`, `yarn build` and `yarn test:e2e` generate the Prisma client into `libs/infra/generated/prisma` first; run `yarn prisma:generate` to do it on its own (Yarn doesn't run install scripts, so it isn't generated on `yarn install`).
 
 `yarn db:seed` creates the `USER` and `SUPER_ADMIN` roles, then the first super admin: user name `admin`, email `admin@example.com`, password `12345678`. It does nothing if that user name or email already exists, so it is safe to run again. Change the password after the first login on any shared or hosted database.
 

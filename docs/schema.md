@@ -118,7 +118,7 @@ erDiagram
 
 ### `roles`
 
-One row per role. Created by the seed (`yarn db:seed`) with `USER` and `SUPER_ADMIN`; code refers to them through the `ROLE` constant (`src/common/constants/roles.ts`).
+One row per role. Created by the seed (`yarn db:seed`) with `USER` and `SUPER_ADMIN`; code refers to them through the `ROLE` constant (`libs/common/constants/roles.ts`).
 
 | Column | Type | Null | Notes |
 | --- | --- | --- | --- |

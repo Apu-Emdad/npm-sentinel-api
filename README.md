@@ -86,23 +86,41 @@ yarn dev:all
 
 `yarn dev:all` runs the API and the scan worker together in one terminal. To run them separately, use `yarn dev` and `yarn start:worker` in two terminals.
 
+### Project structure
+
+The API and the worker are two apps in one Nest monorepo. Code they both use lives in `libs/`.
+
+```
+apps/
+  api/        HTTP API: auth, users, scans, health, Swagger
+  worker/     BullMQ worker that runs scan jobs (no HTTP server)
+libs/
+  common/     Env validation, constants, error filter and logger, Result type
+  infra/      Prisma, Redis, queue, mail, tokens, generated Prisma client
+  analyzer/   Risk checks and the npm registry client
+prisma/       Schema, migrations, seed
+test/         End-to-end tests
+```
+
+Shared code is imported with the `@app/common`, `@app/infra` and `@app/analyzer` aliases.
+
 ### Scripts
 
-| Command               | What it does                                           |
-| --------------------- | ------------------------------------------------------ |
-| `yarn dev`            | Start the API in watch mode                            |
-| `yarn dev:all`        | Start the API and the scan worker in watch mode        |
-| `yarn start:worker`   | Start the scan worker in watch mode                    |
-| `yarn build`          | Generate the Prisma client and compile to `dist/`      |
-| `yarn lint`           | Run oxlint                                             |
-| `yarn typecheck`      | Type-check the whole project                           |
-| `yarn test`           | Run unit tests                                         |
-| `yarn test:e2e`       | Run end-to-end tests                                   |
-| `yarn test:cov`       | Run unit tests with coverage                           |
-| `yarn migrate:dev`    | Create and apply a migration after changing the schema |
-| `yarn migrate:deploy` | Apply pending migrations                               |
-| `yarn db:seed`        | Create the first super admin                           |
-| `yarn docker:deps`    | Start PostgreSQL and Redis, apply migrations and seed  |
+| Command               | What it does                                                |
+| --------------------- | ----------------------------------------------------------- |
+| `yarn dev`            | Start the API in watch mode                                 |
+| `yarn dev:all`        | Start the API and the scan worker in watch mode             |
+| `yarn start:worker`   | Start the scan worker in watch mode                         |
+| `yarn build`          | Generate the Prisma client and compile both apps to `dist/` |
+| `yarn lint`           | Run oxlint                                                  |
+| `yarn typecheck`      | Type-check the whole project                                |
+| `yarn test`           | Run unit tests                                              |
+| `yarn test:e2e`       | Run end-to-end tests                                        |
+| `yarn test:cov`       | Run unit tests with coverage                                |
+| `yarn migrate:dev`    | Create and apply a migration after changing the schema      |
+| `yarn migrate:deploy` | Apply pending migrations                                    |
+| `yarn db:seed`        | Create the first super admin                                |
+| `yarn docker:deps`    | Start PostgreSQL and Redis, apply migrations and seed       |
 
 ## Documentation
 
